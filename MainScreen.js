@@ -1,9 +1,7 @@
 import React from 'react';
-import styled from 'styled-components/native';
+import { FlatList, Image, View, Platform, StatusBar, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import FotoPerfil from './assets/AvatarPhoto.png';
-import { FlatList, Image, View } from 'react-native';
-import { Platform, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import photoUsp from './assets/photoUsp.png';
@@ -17,20 +15,9 @@ import photoEnem from './assets/photoEnem.png';
 import photoFuvest from './assets/photoFuvest.png';
 
 import { 
-  SafeContainer, 
-  ScrollWrapper, 
-  Header, 
-  Avatar, 
-  WelcomeText, 
-  SearchBar, 
-  Input, 
-  SectionTitle, 
-  CardContainer, 
-  BackgroundImage, 
-  CardTitle, 
-  TabBar,
-  TabItem,
-  TabText 
+  SafeContainer, ScrollWrapper, Header, Avatar, WelcomeText, 
+  SearchBar, Input, SectionTitle, CardContainer, BackgroundImage, 
+  CardTitle, TabBar, TabItem, TabText 
 } from './styles';
 
 const PUBLICAS = [
@@ -53,10 +40,10 @@ const VESTIBULARES = [
   { id: '8', nome: "", imagem: photoFuvest },
 ];
 
-export default function MainScreen() {
+export default function MainScreen({ navigation }) {
   
   const renderCurso = ({ item }) => (
-    <CardContainer>
+    <CardContainer onPress={() => navigation && navigation.navigate('CourseScreen')}>
       <BackgroundImage source={item.imagem} resizeMode="cover">
         {item.nome ? <CardTitle>{item.nome}</CardTitle> : null}
         
@@ -77,8 +64,10 @@ export default function MainScreen() {
         contentContainerStyle={{ paddingBottom: 120 }}
       >
         
-        <Header>
-          <Avatar source={FotoPerfil} />
+       <Header>
+          <TouchableOpacity onPress={() => navigation.navigate('ProfileScreen')}>
+            <Avatar source={FotoPerfil} />
+          </TouchableOpacity>
           <WelcomeText>Olá, <WelcomeText style={{ fontWeight: 'bold' }}>Júlio!</WelcomeText></WelcomeText>
         </Header>
 
@@ -94,22 +83,12 @@ export default function MainScreen() {
           contentContainerStyle={{ paddingLeft: 20, marginBottom: 25 }}
           renderItem={({ item }) => (
             <View style={{ 
-              flexDirection: 'row',
-              alignItems: 'center',
-              backgroundColor: '#FF9100',
-              paddingHorizontal: 16, 
-              paddingVertical: 8, 
-              borderRadius: 20, 
-              marginRight: 10,
-              gap: 6 
+              flexDirection: 'row', alignItems: 'center', backgroundColor: '#FF9100',
+              paddingHorizontal: 16, paddingVertical: 8, borderRadius: 20, 
+              marginRight: 10, gap: 6 
             }}>
               <Ionicons name="heart-outline" size={16} color="white" /> 
-              <WelcomeText style={{ 
-                color: 'white', 
-                fontSize: 14, 
-                marginLeft: 0, 
-                fontWeight: '600' 
-              }}>
+              <WelcomeText style={{ color: 'white', fontSize: 14, marginLeft: 0, fontWeight: '600' }}>
                 {item}
               </WelcomeText>
             </View>
@@ -118,55 +97,30 @@ export default function MainScreen() {
 
         <SectionTitle>Faculdades Públicas</SectionTitle>
         <FlatList
-          data={PUBLICAS} 
-          renderItem={renderCurso}
-          keyExtractor={item => item.id}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingLeft: 20, marginBottom: 25 }}
+          data={PUBLICAS} renderItem={renderCurso} keyExtractor={item => item.id}
+          horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingLeft: 20, marginBottom: 25 }}
         />
 
         <SectionTitle>Faculdades Privadas</SectionTitle>
         <FlatList
-          data={PRIVADAS} 
-          renderItem={renderCurso}
-          keyExtractor={item => item.id}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingLeft: 20, marginBottom: 25 }}
+          data={PRIVADAS} renderItem={renderCurso} keyExtractor={item => item.id}
+          horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingLeft: 20, marginBottom: 25 }}
         />
 
         <SectionTitle>Cursos</SectionTitle>
         <FlatList
-          data={CURSOS} 
-          renderItem={renderCurso}
-          keyExtractor={item => item.id}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingLeft: 20, marginBottom: 25 }}
+          data={CURSOS} renderItem={renderCurso} keyExtractor={item => item.id}
+          horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingLeft: 20, marginBottom: 25 }}
         />
 
         <SectionTitle>Vestibulares</SectionTitle>
         <FlatList
-          data={VESTIBULARES} 
-          keyExtractor={item => item.id}
-          horizontal
-          showsHorizontalScrollIndicator={false}
+          data={VESTIBULARES} keyExtractor={item => item.id} horizontal showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ paddingLeft: 20, marginBottom: 25 }}
           renderItem={({ item }) => (
             <CardContainer style={{ backgroundColor: '#FFFFFF', padding: 15, borderRadius: 20, opacity: 0.6 }}>
-              
-              <Image 
-                source={item.imagem} 
-                style={{ width: '100%', height: '100%', resizeMode: 'contain' }} 
-              />
-              
-              <Ionicons 
-                name="heart-outline" 
-                size={24} 
-                color="#401A65" 
-                style={{ position: 'absolute', bottom: 10, right: 10 }} 
-              />
+              <Image source={item.imagem} style={{ width: '100%', height: '100%', resizeMode: 'contain' }} />
+              <Ionicons name="heart-outline" size={24} color="#401A65" style={{ position: 'absolute', bottom: 10, right: 10 }} />
             </CardContainer>
           )}
         />
@@ -174,20 +128,9 @@ export default function MainScreen() {
       </ScrollWrapper>
 
       <TabBar>
-        <TabItem>
-          <Ionicons name="search" size={24} color="white" />
-          <TabText>Explorar</TabText>
-        </TabItem>
-        
-        <TabItem>
-          <Ionicons name="bookmark-outline" size={24} color="white" />
-          <TabText>Salvos</TabText>
-        </TabItem>
-        
-        <TabItem>
-          <Ionicons name="person-outline" size={24} color="white" />
-          <TabText>Perfil</TabText>
-        </TabItem>
+        <TabItem><Ionicons name="search" size={24} color="white" /><TabText>Explorar</TabText></TabItem>
+        <TabItem><Ionicons name="bookmark-outline" size={24} color="white" /><TabText>Salvos</TabText></TabItem>
+        <TabItem><Ionicons name="person-outline" size={24} color="white" /><TabText>Perfil</TabText></TabItem>
       </TabBar>
     </SafeContainer>
   );

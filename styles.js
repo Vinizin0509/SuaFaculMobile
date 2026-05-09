@@ -64,7 +64,7 @@ export const SectionTitle = styled.Text`
   color: #401A65;
 `;
 
-export const CardContainer = styled.View`
+export const CardContainer = styled.TouchableOpacity`
   width: 193px;
   height: 153px;
   margin-right: 15px;
